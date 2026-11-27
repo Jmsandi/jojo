@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b2a41"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JOJO's"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>JOJO's lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfaf4;--card:#fff;--ink:#1b2a41;--mute:#5b6678;--line:#d7dde8;--rule:#e6a1a1;--accent:#1f5eff;--ok:#1a8f4c;--bad:#c93a3a;--soft:#e9f0ff;--gold:#f2b705;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12171f;--card:#1a212c;--ink:#e8edf6;--mute:#9aa6b8;--line:#2d3745;--rule:#7a3b3b;--accent:#7aa2ff;--ok:#4cc585;--bad:#ff7b7b;--soft:#202b3f;--gold:#f2c230}}
+:root[data-theme="dark"]{--paper:#12171f;--card:#1a212c;--ink:#e8edf6;--mute:#9aa6b8;--line:#2d3745;--rule:#7a3b3b;--accent:#7aa2ff;--ok:#4cc585;--bad:#ff7b7b;--soft:#202b3f;--gold:#f2c230}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;min-height:100vh}
+h1,h2,h3,.ui{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:960px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--mute);max-width:56ch}
+.top{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pill{background:var(--soft);border-radius:99px;padding:6px 14px;font:600 14px "Bricolage Grotesque",sans-serif}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:960px;margin:14px auto 0;padding:0 20px}
+nav button{flex:1 0 auto;min-width:104px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font:600 15px "Bricolage Grotesque",sans-serif}
+nav button small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav button[aria-selected=true] small{color:var(--paper);opacity:.75}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:960px;margin:16px auto 60px;padding:0 20px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:26px 26px 26px 56px;position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 12px}
+.sheet::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--rule)}
+.sheet h2{font-size:28px;margin:0 0 4px}
+.sheet h3{margin:26px 0 6px;font-size:20px;background:var(--card);display:inline-block;padding-right:10px}
+.sheet p,.sheet li{background:linear-gradient(var(--card),var(--card));}
+.fun{background:var(--soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.ex{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+.ex b{font-family:"Bricolage Grotesque",sans-serif}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.q .tag{font:700 13px "Bricolage Grotesque",sans-serif;color:var(--mute)}
+.q label{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}
+.q label:hover{background:var(--soft)}
+.q.done label{cursor:default}
+.q .good{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.q .wrong{background:color-mix(in srgb,var(--bad) 22%,transparent)}
+.fb{margin:8px 0 0;font-size:15px}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:8px;padding:10px 18px;font:700 16px "Bricolage Grotesque",sans-serif;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#0b1220}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.badge{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;opacity:.45;font:600 14px "Bricolage Grotesque",sans-serif}
+.badge.on{opacity:1;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.badge span{display:block;font-size:26px}
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);color:var(--ink);font:inherit;min-height:64px}
+.tabs2{display:flex;gap:8px;margin:0 20px 0;max-width:960px}
+@media (max-width:560px){.sheet{padding:18px 14px 18px 44px}.sheet::before{left:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.rt{border-collapse:collapse;width:100%;font:15px "Bricolage Grotesque",sans-serif}.rt th,.rt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.daybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.daybar select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 10px;font:600 14px "Bricolage Grotesque",sans-serif}
+.daypills{display:flex;gap:4px;overflow-x:auto;padding:4px 0;margin-bottom:8px}
+.daypills button{min-width:34px;height:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer;font:600 12px "Bricolage Grotesque",sans-serif;flex:0 0 auto}
+.daypills button.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.daypills button:disabled{opacity:.4;cursor:not-allowed}
+.daypills button[aria-current=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root:not([data-theme="light"]) .daypills button[aria-current=true]{color:#0b1220}
+.exbox{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.giftbox{margin:12px 0;padding:12px 16px;border:2px solid var(--gold);border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,transparent);font:700 16px "Bricolage Grotesque",sans-serif}
+.inst{display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--accent);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px "Bricolage Grotesque",sans-serif}
+.inst.show{display:flex}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:50}
+#shield{display:none;position:fixed;inset:0;z-index:99;background:var(--paper);align-items:center;justify-content:center;text-align:center;padding:24px;font:700 22px "Bricolage Grotesque",sans-serif}
+body.shield #shield{display:flex}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>JOJO's lesson</h1>
+  <p>Learn, practise and pass. 30 complete daily lessons for every subject.</p>
+  <div class="top ui"><input id="nm" class="pill" placeholder="Your name" aria-label="Your name" style="border:1px solid var(--line);color:var(--ink)"><span class="pill" id="pts">0 points</span><span class="pill" id="streak">0 quizzes done</span><span class="pill">Today: <span id="today"></span></span></div>
+  <div id="inst" class="inst" role="region" aria-label="Install app"><span id="instmsg">📲 Install JOJO's lesson on your device for offline learning!</span><div class="row"><button class="btn" id="instbtn" style="padding:6px 14px;font-size:14px">Install app</button><button class="btn ghost" id="instx" style="padding:6px 12px;font-size:14px">Not now</button></div></div>
+</header>
+<nav id="nav" role="tablist" aria-label="Subjects"></nav>
+<main id="main"></main>
+
+<script src="sql-wasm.js"></script>
+<script src="lessons/english.js"></script>
+<script src="lessons/math.js"></script>
+<script src="lessons/biology.js"></script>
+<script src="lessons/physics.js"></script>
+<script src="lessons/chemistry.js"></script>
+<script>
+const SUBJECTS=[
+ {key:"english",name:"English Language",badge:"English Champion",icon:"📖"},
+ {key:"math",name:"Mathematics",badge:"Mathematics Genius",icon:"➗"},
+ {key:"biology",name:"Biology",badge:"Biology Explorer",icon:"🌿"},
+ {key:"physics",name:"Physics",badge:"Physics Master",icon:"⚡"},
+ {key:"chemistry",name:"Chemistry",badge:"Chemistry Scientist",icon:"🧪"}
+];
+const GIFTS=[
+ "🍦 Ice Cream","🍫 Chocolate","🧁 Cupcake","🍭 Lollipop","🍩 Donut",
+ "🍪 Cookie","🍓 Strawberry","🍉 Watermelon","🧃 Juice Box","🍕 Pizza Slice",
+ "🥐 Croissant","🥞 Pancakes","🍿 Popcorn","🍰 Cake Slice","🍯 Honey Jar",
+ "🥭 Mango","🍍 Pineapple","🥨 Pretzel","🧇 Waffle","🍬 Candy",
+ "🍦 Sundae","🍫 Cocoa Bar","🧁 Muffin","🍩 Glazed Donut","🍪 Choc Chip Cookie",
+ "🥤 Smoothie","🍇 Grapes","🍒 Cherries","🥧 Fruit Pie","🏆 Golden Star"
+];
+const PTS={easy:10,medium:20,hard:30};
+let S={pts:0,done:{},scores:{},homework:{},notes:{},days:[0,0,0,0,0],gifts:{},exAtt:{},exOk:{}};
+const lkey=(i,d)=>i+"-"+d;
+const getDay=i=>(S.days&&S.days[i])||0;
+const getLesson=(i,d)=>(window.LESSONS&&window.LESSONS[SUBJECTS[i].key]&&window.LESSONS[SUBJECTS[i].key][d])||window.LESSONS[SUBJECTS[i].key][0];
+const isPassed=(i,d)=>{const R=S.res&&S.res[lkey(i,d)];return Boolean(R&&R.every(Boolean)&&R.filter(x=>x===1).length>=3)};
+const isUnlocked=(i,d)=>d===0||isPassed(i,d-1);
+const subjDoneCount=i=>Array.from({length:30},(_,d)=>isPassed(i,d)).filter(Boolean).length;
+const subjPts=i=>Array.from({length:30},(_,d)=>S.scores[lkey(i,d)]||0).reduce((a,b)=>a+b,0);
+try{const r=localStorage.getItem("wassce");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{if(DB){DB.run("INSERT OR REPLACE INTO state VALUES('S',?)",[JSON.stringify(S)]);persist()}else localStorage.setItem("wassce",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+$("today").textContent=days[new Date().getDay()];
+let cur=Math.min(Math.max(new Date().getDay()-1,0),4);
+function head(){$("pts").textContent=S.pts+" points";const tot=Object.keys(S.scores).length;$("streak").textContent=tot+" of 150 quizzes done"}
+function nav(){
+  $("nav").innerHTML=SUBJECTS.map((s,i)=>`<button role="tab" aria-selected="${i===cur}" data-i="${i}">${s.icon} ${s.name.split(" ")[0]}<small>${subjDoneCount(i)}/30 days</small></button>`).join("")+`<button role="tab" aria-selected="${cur===5}" data-i="5">📊 Dashboard<small>My progress</small></button>`;
+  $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+}
+function lesson(s,i){
+  const d=getDay(i),L=getLesson(i,d),k=lkey(i,d),done=S.scores[k],passed=isPassed(i,d),gift=S.gifts&&S.gifts[k];
+  const ea=S.exAtt&&S.exAtt[k],eo=S.exOk&&S.exOk[k];
+  const missedGift=!gift&&ea&&((ea[0]>=1&&!(eo&&eo[0]))||(ea[1]>=1&&!(eo&&eo[1]))||ea[0]>1||ea[1]>1);
+  const giftHtml=gift?`<div class="giftbox">🎉 Congratulations! You passed both exercises on the first try — you won ${gift}!</div>`:missedGift?`<div class="giftbox" style="border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)">😢 Ahh, you just missed ${GIFTS[d]} for today!</div>`:"";
+  const opts=Array.from({length:30},(_,idx)=>{const unl=isUnlocked(i,idx);return `<option value="${idx}" ${idx===d?"selected":""} ${unl?"":"disabled"}>Day ${idx+1}: ${getLesson(i,idx).topic}${unl?"":" (locked)"}</option>`}).join("");
+  const pills=Array.from({length:30},(_,idx)=>{const unl=isUnlocked(i,idx),ps=isPassed(i,idx);return `<button type="button" class="${ps?"done":""}" aria-current="${idx===d}" data-d="${idx}" ${unl?"":"disabled"} title="Day ${idx+1}${unl?"":" (pass Day "+idx+" first)"}">${unl?idx+1:"🔒"}</button>`}).join("");
+  const acts=(L.activities||[]).map((a,idx)=>`<div class="exbox"><div class="fun" style="margin-top:0"><b>Exercise ${idx+1}:</b> ${a.prompt}</div><div class="row"><input id="act${idx}" class="ui" style="padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);flex:1;min-width:160px" placeholder="Your answer" aria-label="Exercise ${idx+1} answer"><button class="btn" id="chk${idx}">Check</button><button class="btn ghost" id="hint${idx}">Hint</button></div><p id="actfb${idx}" class="fb"></p></div>`).join("");
+  const qs=L.q.map((q,qk)=>`<div class="q" data-k="${qk}"><span class="tag">${q[0]} question, ${PTS[q[0]]} points</span><p style="margin:4px 0 6px">${qk+1}. ${q[1]}</p>${q[2].map((o,j)=>`<label><input type="radio" name="q${qk}" value="${j}"> ${o}</label>`).join("")}<p class="fb"></p></div>`).join("");
+  return `<article class="sheet">
+  <h2>${s.icon} ${s.name} — Day ${d+1} of 30</h2><div class="ui" style="color:var(--mute)">${L.topic}</div>
+  <h3>Warm-up</h3><div class="fun">${L.intro}</div>
+  <h3>Today’s lesson: quick points</h3><ul>${L.teach.map(t=>`<li>${t}</li>`).join("")}</ul><h3>Detailed explanation</h3>${L.detail}
+  <h3>Teacher’s examples</h3>${L.ex.map(e=>`<div class="ex"><b>Q:</b> ${e[0]}<br><b>Worked answer:</b> ${e[1]}</div>`).join("")}
+  <h3>Practice exercises (2)</h3><p class="fb" style="margin-top:0">Pass both exercises on your <b>first try</b> to win today’s mini gift (${GIFTS[d]})!</p>${acts}
+  <div id="giftbanner">${giftHtml}</div>
+  <h3>Daily quiz</h3><p>Pass at least <b>3 of 5</b> questions to unlock the next day. ${done!==undefined?`<b>Your last score: ${done} / 90 points.</b>`:""}</p>${qs}
+  <div class="row"><button class="btn" id="sub">Submit answers</button><span id="res" class="ui"></span></div><p class="fb">You have 3 tries per question. Fewer tries earn more points. Your result is shown when all 5 questions are finished.</p><div id="result"></div>
+  <h3>Homework</h3><p>Write 5 new questions on “${L.topic}” in your exercise book and solve them. Then note below what felt hard.</p><textarea id="hw" aria-label="Homework notes">${S.notes[k]||""}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost" id="hws">${S.homework[k]?"Homework saved ✓":"Mark homework done"}</button></div>
+  <h3>Exam tips</h3><ul><li>Read the instruction twice. Underline what the question asks for.</li><li>Show every step in calculations; method marks count.</li><li>Check units, signs and spelling before moving on.</li></ul>
+  <h3>Choose Day (1–30)</h3>
+  <div class="daybar"><button class="btn ghost" id="prevd" ${d===0?"disabled":""}>◀ Prev</button><select id="daysel" aria-label="Select lesson day">${opts}</select><button class="btn ghost" id="nextd" ${d===29||!passed?"disabled":""}>Next ▶</button></div>
+  <div class="daypills" id="daypills">${pills}</div>
+  ${!passed&&d<29?`<p class="fb" style="color:var(--mute)">🔒 Pass today’s quiz (at least 3/5 correct) to unlock Day ${d+2}.</p>`:""}
+  </article>`;
+}
+function bindLesson(s,i){
+  const d=getDay(i),L=getLesson(i,d),k=lkey(i,d);
+  const setDay=nd=>{if(nd<0||nd>29||!isUnlocked(i,nd))return;S.days=S.days||[0,0,0,0,0];S.days[i]=nd;save();render()};
+  $("prevd").onclick=()=>setDay(d-1);
+  $("nextd").onclick=()=>setDay(d+1);
+  $("daysel").onchange=e=>setDay(+e.target.value);
+  $("daypills").querySelectorAll("button").forEach(b=>b.onclick=()=>setDay(+b.dataset.d));
+  (L.activities||[]).forEach((a,idx)=>{
+    $("chk"+idx).onclick=()=>{
+      const v=$("act"+idx).value.trim().toLowerCase();
+      if(!v){$("actfb"+idx).textContent="Type an answer first.";$("actfb"+idx).style.color="var(--mute)";return}
+      S.exAtt=S.exAtt||{};S.exOk=S.exOk||{};S.gifts=S.gifts||{};
+      const ea=S.exAtt[k]=S.exAtt[k]||[0,0],eo=S.exOk[k]=S.exOk[k]||[false,false];
+      if(!eo[idx])ea[idx]++;
+      const ok=v.includes(a.answer.toLowerCase());
+      if(ok){
+        eo[idx]=true;
+        $("actfb"+idx).textContent=ea[idx]===1?"Correct on your first try! Well done!":"Correct. Well done!";
+        $("actfb"+idx).style.color="var(--ok)";
+        if(eo[0]&&eo[1]&&ea[0]===1&&ea[1]===1&&!S.gifts[k]){
+          S.gifts[k]=GIFTS[d];
+          $("giftbanner").innerHTML=`<div class="giftbox">🎉 Congratulations! You passed both exercises on the first try — you won ${GIFTS[d]}!</div>`;
+        }
+        save();
+      }else{
+        $("actfb"+idx).textContent="Not yet. Try again, or press the hint button.";
+        $("actfb"+idx).style.color="var(--mute)";
+        if(!S.gifts[k])$("giftbanner").innerHTML=`<div class="giftbox" style="border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)">😢 Ahh, you just missed ${GIFTS[d]} for today!</div>`;
+        save();
+      }
+    };
+    $("hint"+idx).onclick=()=>{$("actfb"+idx).textContent="Hint: "+a.hint;$("actfb"+idx).style.color="var(--mute)"};
+  });
+  $("hws").onclick=()=>{S.homework[k]=true;S.notes[k]=$("hw").value;save();$("hws").textContent="Homework saved ✓"};
+  $("sub").onclick=()=>submitNew(s,i,d,L,k);
+}
+function lockQ(el,q){el.classList.add("done");el.querySelectorAll("input").forEach(x=>x.disabled=true);el.querySelectorAll("label")[q[3]].classList.add("good")}
+function submitNew(s,i,d,L,k){
+ S.att=S.att||{};S.res=S.res||{};S.earn=S.earn||{};
+ const A=S.att[k]=S.att[k]||[0,0,0,0,0],R=S.res[k]=S.res[k]||[0,0,0,0,0],E=S.earn[k]=S.earn[k]||[0,0,0,0,0];
+ document.querySelectorAll(".q").forEach((el,qk)=>{
+  if(R[qk])return;
+  const q=L.q[qk],pick=el.querySelector("input:checked"),labs=el.querySelectorAll("label"),fb=el.querySelector(".fb");
+  if(!pick){fb.textContent="Choose an answer first.";return}
+  A[qk]++;logA(s,i,d,qk,q,A[qk],+pick.value===q[3]);labs.forEach(l=>l.classList.remove("wrong"));
+  if(+pick.value===q[3]){R[qk]=1;E[qk]=Math.round(PTS[q[0]]/A[qk]);lockQ(el,q);fb.textContent="Correct after "+A[qk]+(A[qk]>1?" tries. ":" try. ")+q[4]}
+  else if(A[qk]>=3){R[qk]=2;lockQ(el,q);labs[+pick.value].classList.add("wrong");fb.textContent="Not correct after 3 tries. "+q[4]}
+  else{labs[+pick.value].classList.add("wrong");pick.checked=false;fb.textContent="Not correct. Try again (attempt "+A[qk]+" of 3)."}
+ });
+ S.scores[k]=E.reduce((a,b)=>a+b,0);S.pts=Object.values(S.scores).reduce((a,b)=>a+b,0);
+ S.weak=S.weak||{};S.weak[k]=A.filter(a=>a>1).length;save();head();
+ const fin=R.filter(Boolean).length;
+ if(fin===5){showResult(s,i,d,L,k);if(isPassed(i,d)){$("nextd").disabled=(d===29);nav()}}
+ else $("res").textContent=fin+" of 5 finished. Fix the others and submit again.";
+}
+function resultText(s,i,d,L,k){const A=S.att[k],R=S.res[k],E=S.earn[k];
+ let t=`JOJO's lesson
+Student: ${S.name||"Student"}
+${s.name} — Day ${d+1} of 30: ${L.topic}
+Date: ${new Date().toLocaleString()}
+
+`;
+ L.q.forEach((q,qk)=>{t+=`Q${qk+1} (${q[0]}): ${R[qk]===1?"correct":"not solved"} after ${A[qk]} attempt${A[qk]>1?"s":""}, ${E[qk]} points
+`});
+ t+=`
+Total: ${E.reduce((a,b)=>a+b,0)} / 90
+Total attempts: ${A.reduce((a,b)=>a+b,0)}`;return t}
+function wrapText(ctx,text,x,y,maxW,lh){
+ const words=text.split(" ");let line="",cy=y;
+ for(const w of words){
+  const test=line?line+" "+w:w;
+  if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,cy);line=w;cy+=lh}
+  else line=test;
+ }
+ if(line)ctx.fillText(line,x,cy);
+ return cy+lh;
+}
+function resultCanvas(s,i,d,L,k){
+ const A=S.att[k],R=S.res[k],E=S.earn[k];
+ const tot=E.reduce((a,b)=>a+b,0),att=A.reduce((a,b)=>a+b,0);
+ const now=new Date(),dateStr=now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"short",day:"numeric"});
+ const timeStr=now.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+ const W=900,H=980,c=document.createElement("canvas");c.width=W;c.height=H;
+ const x=c.getContext("2d");
+ x.fillStyle="#fbfaf4";x.fillRect(0,0,W,H);
+ x.strokeStyle="#d7dde8";x.lineWidth=1;
+ for(let y=156;y<H-40;y+=36){x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+ x.fillStyle="#e6a1a1";x.fillRect(56,0,3,H);
+ x.fillStyle="#1b2a41";x.fillRect(0,0,W,136);
+ x.fillStyle="#fbfaf4";x.font="800 34px system-ui,sans-serif";x.fillText("JOJO's lesson",36,52);
+ x.font="600 20px system-ui,sans-serif";x.fillStyle="#d7dde8";
+ x.fillText("Student: "+(S.name||"Student"),36,86);
+ x.fillText(dateStr+" • "+timeStr,36,115);
+ let y=184;
+ x.fillStyle="#1b2a41";x.font="800 30px system-ui,sans-serif";
+ x.fillText(s.name+" — Day "+(d+1)+" of 30",84,y);y+=34;
+ x.fillStyle="#5b6678";x.font="600 20px system-ui,sans-serif";
+ y=wrapText(x,L.topic,84,y,W-120,26)+12;
+ x.fillStyle="#e9f0ff";x.strokeStyle="#1f5eff";x.lineWidth=2;
+ x.fillRect(84,y,W-120,96);x.strokeRect(84,y,W-120,96);
+ x.fillStyle="#1b2a41";x.font="800 40px system-ui,sans-serif";
+ x.fillText(tot+" / 90",108,y+52);
+ x.font="600 19px system-ui,sans-serif";x.fillStyle="#5b6678";
+ x.fillText(Math.round(tot/90*100)+"% score  •  "+att+" total attempts",108,y+80);
+ if(tot>=60){x.fillStyle="#1a8f4c";x.font="700 20px system-ui,sans-serif";x.textAlign="right";x.fillText("★ "+s.badge,W-56,y+56);x.textAlign="left"}
+ y+=128;
+ x.fillStyle="#1b2a41";x.font="700 20px system-ui,sans-serif";
+ const cols=[84,160,300,450,660];
+ ["Q#","Level","Tries","Status","Points"].forEach((h,idx)=>x.fillText(h,cols[idx],y));
+ y+=12;x.fillStyle="#d7dde8";x.fillRect(84,y,W-120,2);y+=34;
+ L.q.forEach((q,qk)=>{
+  x.fillStyle="#1b2a41";x.font="600 20px system-ui,sans-serif";
+  x.fillText("Q"+(qk+1),cols[0],y);
+  x.fillText(q[0],cols[1],y);
+  x.fillText(String(A[qk]),cols[2],y);
+  x.fillStyle=R[qk]===1?"#1a8f4c":"#c93a3a";
+  x.fillText(R[qk]===1?"Correct":"Not solved",cols[3],y);
+  x.fillStyle="#1b2a41";x.fillText(E[qk]+" pts",cols[4],y);
+  y+=44;
+ });
+ y+=16;
+ x.fillStyle="#1b2a41";x.font="700 20px system-ui,sans-serif";
+ x.fillText("30-Day Subject Progress",84,y);y+=20;
+ const bw=(W-120-32)/5;
+ SUBJECTS.forEach((sub,idx)=>{
+  const bx=84+idx*(bw+8),cnt=subjDoneCount(idx),sp=subjPts(idx);
+  x.fillStyle=idx===i?"#e9f0ff":cnt>0?"#eaf7ef":"#fff";
+  x.strokeStyle=idx===i?"#1f5eff":cnt>0?"#1a8f4c":"#d7dde8";
+  x.lineWidth=2;x.fillRect(bx,y,bw,88);x.strokeRect(bx,y,bw,88);
+  x.fillStyle="#1b2a41";x.font="700 17px system-ui,sans-serif";
+  x.fillText(sub.name.split(" ")[0],bx+12,y+28);
+  x.fillStyle="#5b6678";x.font="500 14px system-ui,sans-serif";
+  x.fillText(cnt+"/30 days",bx+12,y+50);
+  x.fillStyle=cnt>0?"#1a8f4c":"#5b6678";x.font="700 16px system-ui,sans-serif";
+  x.fillText(sp+" pts",bx+12,y+74);
+ });
+ y+=124;
+ const doneLessons=Object.keys(S.scores).length;
+ x.fillStyle="#5b6678";x.font="600 18px system-ui,sans-serif";
+ x.fillText("Total points: "+S.pts+"  •  "+doneLessons+" of 150 lessons completed",84,y);
+ return c;
+}
+function resultBlob(s,i,d,L,k){return new Promise(res=>resultCanvas(s,i,d,L,k).toBlob(res,"image/png"))}
+function saveResultImg(blob,s,d){
+ const u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download="wassce-"+s.key+"-day"+(d+1)+"-result.png";a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function copyT(t){const f=$("shfb");try{navigator.clipboard.writeText(t).then(()=>f.textContent="Result copied. Paste it into WhatsApp or email to send to your teacher.",()=>f.textContent="Copy failed. Use the Share or Save image button instead.")}catch(e){f.textContent="Copy failed. Use the Share or Save image button instead."}}
+function showResult(s,i,d,L,k){const A=S.att[k],R=S.res[k],E=S.earn[k],okCount=R.filter(x=>x===1).length,passed=okCount>=3;
+ $("result").innerHTML=`<div class="card"><h3 style="margin-top:0">Result — Day ${d+1} ${passed?"(Passed ✓)":"(Not passed — need 3/5)"}</h3><div style="overflow-x:auto"><table class="rt"><tr><th>Question</th><th>Level</th><th>Attempts</th><th>Status</th><th>Points</th></tr>${L.q.map((q,qk)=>`<tr><td>${qk+1}</td><td>${q[0]}</td><td>${A[qk]}</td><td>${R[qk]===1?"Correct":"Not solved"}</td><td>${E[qk]}</td></tr>`).join("")}</table></div><p><b>Total: ${E.reduce((a,b)=>a+b,0)} / 90 (${okCount}/5 correct)</b></p><div class="row"><button class="btn" id="shr">Share image</button><button class="btn ghost" id="img">Save image</button><button class="btn ghost" id="cp">Copy text</button>${passed?"":`<button class="btn ghost" id="ret">Retry quiz</button>`}</div><p class="fb" id="shfb"></p></div>`;
+ $("shr").onclick=async()=>{
+  const f=$("shfb");f.textContent="Preparing result image...";
+  try{
+   const blob=await resultBlob(s,i,d,L,k),file=new File([blob],"jojo-"+s.key+"-day"+(d+1)+"-result.png",{type:"image/png"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({title:"My JOJO's lesson result",text:resultText(s,i,d,L,k),files:[file]});
+    f.textContent="Result image shared.";return;
+   }
+   saveResultImg(blob,s,d);f.textContent="Direct image sharing is not supported here, so the result image was downloaded instead.";
+  }catch(e){if(e&&e.name==="AbortError")f.textContent="";else f.textContent="Could not share image. Try Save image instead."}
+ };
+ $("img").onclick=async()=>{const blob=await resultBlob(s,i,d,L,k);saveResultImg(blob,s,d);$("shfb").textContent="Result image saved."};
+ $("cp").onclick=()=>copyT(resultText(s,i,d,L,k));
+ if($("ret"))$("ret").onclick=()=>{delete S.att[k];delete S.res[k];delete S.earn[k];delete S.scores[k];S.pts=Object.values(S.scores).reduce((a,b)=>a+b,0);save();render()};
+}
+function restore(s,i){const d=getDay(i),L=getLesson(i,d),k=lkey(i,d),R=S.res&&S.res[k];if(!R)return;
+ document.querySelectorAll(".q").forEach((el,qk)=>{if(R[qk]){lockQ(el,L.q[qk]);el.querySelector(".fb").textContent="Finished after "+S.att[k][qk]+" attempt(s). "+L.q[qk][4]}});
+ if(R.every(Boolean))showResult(s,i,d,L,k)}
+function wm(){const n=((S.name||"Student")+" | "+new Date().toLocaleDateString()).replace(/[<>&']/g,"");const svg="<svg xmlns='http://www.w3.org/2000/svg' width='280' height='170'><text x='10' y='100' transform='rotate(-25 140 85)' font-size='18' font-family='sans-serif' fill='gray' fill-opacity='0.2'>"+n+"</text></svg>";$("wm").style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
+(function(){
+ const b=document.body,on=()=>b.classList.add("shield"),off=()=>b.classList.remove("shield");
+ const warn=()=>{try{navigator.clipboard.writeText("Screenshots are not allowed.")}catch(x){}};
+ document.addEventListener("keydown",e=>{const k=e.key;if(e.ctrlKey&&/^p$/i.test(k)){e.preventDefault()}});
+ ["contextmenu","copy","cut","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()}));
+ $("nm").value=S.name||"";$("nm").oninput=()=>{S.name=$("nm").value;save()};
+})();
+function idb(mode,fn){return new Promise((res,rej)=>{const r=indexedDB.open("wassce-db",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction("f",mode),q=fn(t.objectStore("f"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}})}
+let DB=null,tmr;
+function persist(){clearTimeout(tmr);tmr=setTimeout(()=>{try{idb("readwrite",s=>s.put(DB.export(),"db")).catch(()=>{})}catch(e){}},300)}
+async function dbInit(){
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const SQL=await initSqlJs({locateFile:f=>f});
+ let b=null;try{b=await idb("readonly",s=>s.get("db"))}catch(e){}
+ DB=b?new SQL.Database(b):new SQL.Database();
+ DB.run("CREATE TABLE IF NOT EXISTS state(k TEXT PRIMARY KEY,v TEXT);CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY AUTOINCREMENT,student TEXT,lesson INTEGER,subject TEXT,question INTEGER,level TEXT,attempt INTEGER,correct INTEGER,points INTEGER,ts TEXT)");
+ const r=DB.exec("SELECT v FROM state WHERE k='S'");
+ if(r.length)S=Object.assign({pts:0,done:{},scores:{},homework:{},notes:{},days:[0,0,0,0,0]},JSON.parse(r[0].values[0][0]));
+ save();
+}
+function logA(s,i,d,qk,q,n,ok){if(!DB)return;try{DB.run("INSERT INTO attempts(student,lesson,subject,question,level,attempt,correct,points,ts) VALUES(?,?,?,?,?,?,?,?,?)",[S.name||"Student",i*30+d,s.name+" (Day "+(d+1)+")",qk+1,q[0],n,ok?1:0,ok?Math.round(PTS[q[0]]/n):0,new Date().toISOString()])}catch(e){}}
+function report(){if(!DB)return "<p>Database is loading.</p>";
+ const r=DB.exec("SELECT subject,question,level,COUNT(*),MAX(correct) FROM attempts WHERE student=? GROUP BY lesson,question ORDER BY lesson,question",[S.name||"Student"]);
+ if(!r.length)return "<p>No attempts recorded yet. Finish a quiz to see them here.</p>";
+ return '<div style="overflow-x:auto"><table class="rt"><tr><th>Subject</th><th>Q</th><th>Level</th><th>Tries</th><th>Solved</th></tr>'+r[0].values.map(v=>"<tr><td>"+v[0]+"</td><td>"+v[1]+"</td><td>"+v[2]+"</td><td>"+v[3]+"</td><td>"+(v[4]?"Yes":"No")+"</td></tr>").join("")+"</table></div>"}
+function dl(name,data,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click()}
+function bindDash(){
+ $("csv").onclick=()=>{if(!DB)return;const r=DB.exec("SELECT * FROM attempts ORDER BY id");const head="id,student,lesson,subject,question,level,attempt,correct,points,time";
+  const rows=r.length?r[0].values.map(v=>v.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")):[];dl("wassce-attempts.csv",[head].concat(rows).join("\n"),"text/csv")};
+ $("dbf").onclick=()=>{if(DB)dl("wassce.sqlite",DB.export(),"application/x-sqlite3")};
+}
+dbInit().then(()=>{$("nm").value=S.name||"";head();render()}).catch(()=>{});
+function dash(){
+  const tot=Object.keys(S.scores).length,hw=Object.keys(S.homework).length;
+  const bars=SUBJECTS.map((s,i)=>{const cnt=subjDoneCount(i),sp=subjPts(i),p=Math.round(cnt/30*100);return `<div style="margin:10px 0"><div class="row ui" style="justify-content:space-between"><span>${s.icon} ${s.name}</span><span>${cnt} / 30 days • ${sp} / 2700 pts</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("");
+  const weak=[];
+  if(S.weak)Object.keys(S.weak).forEach(k=>{if(S.weak[k]>=2){const [si,di]=k.split("-").map(Number);if(SUBJECTS[si])weak.push(SUBJECTS[si].name+" (Day "+(di+1)+": "+getLesson(si,di).topic+")")}});
+  const ready=Math.round(S.pts/(150*90)*100);
+  const giftList=S.gifts?Object.entries(S.gifts).map(([k,g])=>{const [si,di]=k.split("-").map(Number);return `<span class="pill" style="background:color-mix(in srgb,var(--gold) 18%,transparent);border:1px solid var(--gold)">${g} <small>(${SUBJECTS[si]?SUBJECTS[si].name.split(" ")[0]:""} D${di+1})</small></span>`}).join(" "):"";
+  return `<article class="sheet"><h2>My dashboard</h2>
+  <div class="grid"><div class="card"><div class="ui">Total points</div><h2>${S.pts}</h2></div><div class="card"><div class="ui">Quizzes done</div><h2>${tot} / 150</h2></div><div class="card"><div class="ui">Homework done</div><h2>${hw} / 150</h2></div><div class="card"><div class="ui">Overall readiness</div><h2>${ready}%</h2></div></div>
+  <h3>Subject progress (30 days each)</h3>${bars}
+  <h3>My Mini Gifts (${S.gifts?Object.keys(S.gifts).length:0})</h3><div class="row">${giftList||"Pass both exercises on your first try in any day to win mini gifts like 🍦 Ice Cream and 🍫 Chocolate!"}</div>
+  <h3>Topics to practise again</h3><p>${weak.length?weak.slice(0,12).join("; "):"Nothing flagged yet. Finish a quiz to see suggestions."}</p>
+  <h3>Badges</h3><p>Score 60 or more total points in a subject to earn its badge.</p><div class="grid">${SUBJECTS.map((s,i)=>`<div class="badge ${subjPts(i)>=60?"on":""}"><span>${s.icon}</span>${s.badge}</div>`).join("")}</div>
+  <h3>Attempts report</h3>${report()}<div class="row"><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="dbf">Download database</button></div><h3>Points guide</h3><p>Easy questions earn 10 points, medium 20 and hard 30.</p>
+  <p><button class="btn ghost" id="rst">Reset my progress</button></p></article>`;
+}
+function render(){
+  nav();
+  if(cur===5){$("main").innerHTML=dash();bindDash();$("rst").onclick=()=>{if(confirm("Clear all progress?")){if(DB)DB.run("DELETE FROM attempts");S={pts:0,done:{},scores:{},homework:{},notes:{},days:[0,0,0,0,0],gifts:{},exAtt:{},exOk:{}};save();head();render()}}}
+  else{$("main").innerHTML=lesson(SUBJECTS[cur],cur);bindLesson(SUBJECTS[cur],cur)}
+  head();if(cur<5)restore(SUBJECTS[cur],cur);window.scrollTo(0,0);
+}
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+(function(){
+ const box=$("inst"),btn=$("instbtn"),x=$("instx"),msg=$("instmsg");
+ const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ if(standalone||localStorage.getItem("jojo_inst_dismiss"))return;
+ let dp=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;box.classList.add("show")});
+ btn.onclick=async()=>{if(!dp)return;dp.prompt();const ch=await dp.userChoice;dp=null;if(ch&&ch.outcome==="accepted")box.classList.remove("show")};
+ x.onclick=()=>{box.classList.remove("show");try{localStorage.setItem("jojo_inst_dismiss","1")}catch(e){}};
+ window.addEventListener("appinstalled",()=>box.classList.remove("show"));
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+  msg.textContent="📲 Install JOJO's lesson on your iPhone/iPad: tap Share (⬆) then 'Add to Home Screen'.";
+  btn.style.display="none";x.textContent="Got it";box.classList.add("show");
+ }
+})();
+</script>
+</body>
+</html>
